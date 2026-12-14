@@ -1,1 +1,4 @@
 .DS_Store
+.claude/
+# Overleaf export (its bundled PDF has the old phone number/address)
+cv.zip

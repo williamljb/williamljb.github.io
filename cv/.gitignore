@@ -1,0 +1,8 @@
+CV_Junbang_Liang.pdf
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv

@@ -1,0 +1,257 @@
+% Curriculum Vitae — Junbang Liang
+% Build:  tectonic CV_Junbang_Liang.tex      (or: latexmk -pdf CV_Junbang_Liang.tex)
+% Then copy CV_Junbang_Liang.pdf to the repository root (the website links to /CV_Junbang_Liang.pdf).
+% `make` in this folder does both.
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{XCharter}
+\usepackage[letterpaper,left=0.8in,right=0.8in,top=0.65in,bottom=0.7in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\definecolor{accent}{HTML}{1F4E9C}
+\definecolor{muted}{HTML}{555B66}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Junbang Liang - CV}, pdfauthor={Junbang Liang}}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+
+% ---- section style ---------------------------------------------------------
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent!45}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{muted}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+% ---- lists -----------------------------------------------------------------
+\setlist{nosep}
+\setlist[itemize]{leftmargin=1.1em, label={\color{muted}\textbullet}, topsep=1pt}
+\newlist{pubs}{enumerate}{1}
+\setlist[pubs]{label={\color{muted}\small[\arabic*]}, leftmargin=2.1em, itemsep=2.5pt, topsep=2pt}
+
+% ---- helpers ---------------------------------------------------------------
+\newcommand{\me}{\textbf{Junbang Liang}}
+\newcommand{\meTHU}{\textbf{Jun-Bang Liang}}
+\newcommand{\venue}[1]{\textcolor{muted}{#1}}
+% \entry{Title}{Dates}{Organization / detail line}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill{\color{muted}#2}\par
+  \if\relax\detokenize{#3}\relax\else{\itshape #3}\par\fi
+}
+\newcommand{\gap}{\vspace{5pt}}
+
+\begin{document}
+
+% ============================== Header ======================================
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Junbang Liang}\\[5pt]
+  {\large Member of Technical Staff, Amazon FAR (Frontier AI \& Robotics)}\\[5pt]
+  \href{mailto:junbanl@amazon.com}{junbanl@amazon.com}
+  \enspace\textcolor{muted}{\textbullet}\enspace
+  \href{https://williamljb.github.io}{williamljb.github.io}
+  \enspace\textcolor{muted}{\textbullet}\enspace
+  \href{https://scholar.google.com/citations?user=MiN5SNQAAAAJ}{Google Scholar}
+  \enspace\textcolor{muted}{\textbullet}\enspace
+  \href{https://github.com/williamljb}{github.com/williamljb}
+\end{center}
+
+% ============================== Education ===================================
+\section{Education}
+
+\entry{University of Maryland, College Park}{Aug.\ 2018 -- Jul.\ 2021}{Ph.D.\ in Computer Science}
+\begin{itemize}
+  \item Advisor: Prof.\ Ming C.\ Lin
+  \item Dissertation: \emph{Dynamics-Inspired Garment Reconstruction and Synthesis for Simulation-Based Virtual Try-On}
+\end{itemize}
+\gap
+
+\entry{University of North Carolina at Chapel Hill}{Aug.\ 2016 -- Jun.\ 2018}{M.S.\ in Computer Science}
+\begin{itemize}
+  \item 9/9 High Pass, equivalent to GPA 4.0/4.0
+\end{itemize}
+\gap
+
+\entry{Tsinghua University}{Sep.\ 2012 -- Jul.\ 2016}{B.E.\ in Computer Science and Technology}
+\begin{itemize}
+  \item Overall GPA 3.8/4.0 (91/100), total credits 173, rank 9/141
+\end{itemize}
+
+% ============================== Experience ==================================
+\section{Professional Experience}
+
+\entry{Member of Technical Staff, Amazon FAR (Frontier AI \& Robotics)}{Sep.\ 2026 -- Present}{}
+\gap
+
+\entry{Senior Applied Scientist, Amazon}{Oct.\ 2024 -- Sep.\ 2026}{}
+\gap
+
+\entry{Applied Scientist, Amazon}{Jul.\ 2021 -- Oct.\ 2024}{}
+\gap
+
+\entry{Applied Scientist Intern, Amazon}{May 2020 -- Aug.\ 2020}{}
+\begin{itemize}
+  \item Developed a new network structure for T-shirt drape prediction.
+\end{itemize}
+\gap
+
+\entry{Research Intern, Facebook Reality Labs}{May 2019 -- Aug.\ 2019}{}
+\begin{itemize}
+  \item Developed a new network structure for human texture completion.
+  \item Used a Spatial Transformer Network and render-and-compare to enforce preservation of the observed texture.
+\end{itemize}
+\gap
+
+\entry{Software Engineering Intern, Google}{May 2018 -- Aug.\ 2018}{}
+\begin{itemize}
+  \item Applied reinforcement learning (Deep Deterministic Policy Gradient) to dynamic work balancing in Google Cloud services, outperforming the previous algorithm by 39\% on the test set.
+\end{itemize}
+\gap
+
+\entry{Software Engineering Intern, Google}{May 2017 -- Aug.\ 2017}{}
+\begin{itemize}
+  \item Trained an attention-based OCR model to extract content of interest from images.
+  \item Integrated two separate networks into one end-to-end model that detects regions of interest and decodes characters jointly.
+\end{itemize}
+
+% ============================== Research ====================================
+\section{Research Experience}
+
+\entry{Research Assistant, GAMMA Lab (UNC Chapel Hill \& University of Maryland)}{Aug.\ 2016 -- Jul.\ 2021}{Advisor: Prof.\ Ming C.\ Lin}
+\gap
+
+\entry{Research Intern, Computer Graphics Lab, Tsinghua University}{Apr.\ 2014 -- Dec.\ 2016}{Advisor: Prof.\ Shi-Min Hu}
+\gap
+
+\entry{Summer Intern, Robotics Institute, Carnegie Mellon University}{Jul.\ 2015 -- Sep.\ 2015}{Advisor: Prof.\ Stelian Coros}
+
+% ============================== Publications ================================
+\section{Publications}
+{\small\color{muted} * equal contribution}
+
+\subsection{Conference and Journal Papers}
+\begin{pubs}
+  \item Zun Wang, Kenan Deng, Daniel Blackburn, Linlin Lu, \me, Yu Lou, Mohit Bansal, Shan Yang.
+        \emph{Beyond Copy-Paste: How Well Do Subject-Driven Video Models Understand Their Subjects?}
+        \venue{NeurIPS 2026.}
+  \item Omkar Prabhune, Xijun Wang, Nan Bi, Haiyan Wang, Shima Alizadeh, Anoop Jain, Yu Lou, \me.
+        \emph{Fast Listwise Passage Reranking via Semantic Tokens.}
+        \venue{IJCNLP-AACL 2026.}
+  \item Xijun Wang, \me, Chun-Kai Wang, Kenan Deng, Yu Lou, Ming C.\ Lin, Shan Yang.
+        \emph{ViLA: Efficient Video-Language Alignment for Video Question Answering.}
+        \venue{ECCV 2024.}
+  \item Xijun Wang, Anqi Liang, \me, Ming C.\ Lin, Yu Lou, Shan Yang.
+        \emph{ICAR: Image-Based Complementary Auto Reasoning.}
+        \venue{AAAI 2024.}
+  \item \me, Ming C.\ Lin.
+        \emph{Fabric Material Recovery from Video Using Multi-Scale Geometric Auto-Encoder.}
+        \venue{ECCV 2022.}
+  \item Yi-Ling Qiao*, \me*, Vladlen Koltun, Ming C.\ Lin.
+        \emph{Differentiable Simulation of Soft Multi-Body Systems.}
+        \venue{NeurIPS 2021.}
+  \item Yi-Ling Qiao*, \me*, Vladlen Koltun, Ming C.\ Lin.
+        \emph{Efficient Differentiable Simulation of Articulated Bodies.}
+        \venue{ICML 2021.}
+  \item Tetsuya Takahashi, \me, Yi-Ling Qiao, Ming C.\ Lin.
+        \emph{Differentiable Fluids with Solid Coupling for Learning and Control.}
+        \venue{AAAI 2021.}
+  \item \me, Ming C.\ Lin.
+        \emph{Machine Learning for Digital Try-On: Challenges and Progress.}
+        \venue{Computational Visual Media (CVM), 2020.}
+  \item Yu Shen, \me, Ming C.\ Lin.
+        \emph{GAN-Based Garment Generation Using Sewing Pattern Images.}
+        \venue{ECCV 2020.}
+  \item Yi-Ling Qiao, \me, Vladlen Koltun, Ming C.\ Lin.
+        \emph{Scalable Differentiable Physics for Learning and Control.}
+        \venue{ICML 2020.}
+  \item \me, Ming C.\ Lin, Vladlen Koltun.
+        \emph{Differentiable Cloth Simulation for Inverse Problems.}
+        \venue{NeurIPS 2019.}
+  \item \me, Ming C.\ Lin.
+        \emph{Shape-Aware Human Pose and Shape Reconstruction Using Multi-View Images.}
+        \venue{ICCV 2019.}
+  \item Shan Yang, \me, Vladimir Jojic, Jun Lian, Ronald C.\ Chen, Ming C.\ Lin.
+        \emph{Reconstructing Tissue Properties from Medical Images with Application in Cancer Screening.}
+        \venue{IEEE Transactions on Medical Robotics and Bionics, 2019.}
+  \item \me, Ming C.\ Lin.
+        \emph{Time-Domain Parallelization for Accelerating Cloth Simulation.}
+        \venue{Symposium on Computer Animation (SCA), 2018.}
+  \item Shan Yang, \me, Ming C.\ Lin.
+        \emph{Learning-Based Cloth Material Recovery from Video.}
+        \venue{ICCV 2017.}
+  \item Miao Wang, \meTHU, Song-Hai Zhang, Shao-Ping Lu, Ariel Shamir, Shi-Min Hu.
+        \emph{Hyper-Lapse from Multiple Spatially-Overlapping Videos.}
+        \venue{IEEE Transactions on Image Processing, 2017.}
+  \item Miao Wang, Xi-Jin Zhang, \meTHU, Song-Hai Zhang, Ralph R.\ Martin.
+        \emph{Comfort-Driven Disparity Adjustment for Stereoscopic Video.}
+        \venue{Computational Visual Media (CVM), 2016.}
+\end{pubs}
+
+\subsection{Workshop Papers and Preprints}
+\begin{pubs}
+  \item Xijun Wang, \me, Chun-Kai Wang, Kenan Deng, Yu Lou, Ming C.\ Lin, Shan Yang.
+        \emph{VLAP: Efficient Video-Language Alignment via Frame Prompting and Distilling for Video Question Answering.}
+        \venue{arXiv preprint (CoRR), 2023.}
+  \item \me, Ming C.\ Lin.
+        \emph{Differentiable Physics Simulation.}
+        \venue{ICLR 2020 Workshop.}
+  \item \me, Ming C.\ Lin.
+        \emph{Machine Learning for Digital Try-On.}
+        \venue{ICLR 2020 Workshop.}
+\end{pubs}
+
+\subsection{Patents}
+\begin{pubs}
+  \item Shan Yang, Xi Zhang, Kenan Deng, \me, Tomas F.\ Yago Vicente, Ramesh Krishnamurthy, Esra Gokcen Boduroglu, Yu Lou.
+        \emph{Augmented Reality Furniture Layout Recommendation.}
+        \venue{US Patent 12,141,929, 2024.}
+  \item \me, Ming C.\ Lin, Javier Romero, Adam Peck, Chetan Shivarudrappa.
+        \emph{Virtual Garment Draping Using Machine Learning.}
+        \venue{US Patent 11,869,163, 2024.}
+\end{pubs}
+
+% ============================== Honors ======================================
+\section{Honors and Awards}
+
+\entry{Overall Champion, Student Cluster Competition (SC15)}{2015}{}
+\entry{Google Excellence Scholarship}{2015}{}
+\entry{ST Engineering China Scholarship}{2014, 2015}{}
+\entry{Rank 5, ACM SIGMOD Programming Contest}{2014}{}
+\entry{Rank 22 (Silver Medal), ACM/ICPC Asia Chengdu Regional}{2013}{}
+\entry{Tsinghua \& Tung OOCL Scholarship}{2013}{}
+\entry{Tsinghua Freshman Scholarship}{2012}{}
+\entry{Rank 7 (Gold Medal), National Olympiad in Informatics (NOI 2011)}{2011}{}
+
+% ============================== Competitions ================================
+\section{Competition Experience}
+
+\entry{Student Cluster Competition (SC15)}{Nov.\ 2015}{}
+\begin{itemize}
+  \item Optimized the Repast HPC application by buffering at the bottleneck function, achieving a 10\% speedup; visualized the output of the zombie-invasion model with self-written Python and CoffeeScript.
+  \item Optimized the HPCG benchmark by tuning size parameters and modifying its implementation, reaching 207 GFLOPS with restricted memory use and cache misses.
+\end{itemize}
+\gap
+
+\entry{ACM SIGMOD Programming Contest}{May 2014}{}
+\begin{itemize}
+  \item Competed as a member of Team \emph{blxlrsmb}, Tsinghua University; solved one of four problems using bidirectional breadth-first search and indexing.
+\end{itemize}
+
+% ============================== Skills ======================================
+\section{Skills}
+\begin{itemize}
+  \item Programming: C/C++, Python, Java, JavaScript, Ruby, Pascal
+  \item Algorithms and data structures: Topcoder rating 1649, Codeforces rating 2020
+\end{itemize}
+
+\end{document}
