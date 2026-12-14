@@ -11,12 +11,13 @@
   \usepackage[utf8]{inputenc}
 \fi
 \usepackage{XCharter}
-\usepackage[letterpaper,left=0.8in,right=0.8in,top=0.65in,bottom=0.7in]{geometry}
+\usepackage[letterpaper,left=0.7in,right=0.7in,top=0.55in,bottom=0.6in]{geometry}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{microtype}
+\usepackage{multicol}
 
 \definecolor{accent}{HTML}{1F4E9C}
 \definecolor{muted}{HTML}{555B66}
@@ -26,19 +27,19 @@
 \pagestyle{plain}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\linespread{1.05}
+\linespread{1.0}
 
 % ---- section style ---------------------------------------------------------
 \titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{accent!45}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 \titleformat{\subsection}{\normalsize\bfseries\color{muted}}{}{0pt}{}
-\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
 
 % ---- lists -----------------------------------------------------------------
 \setlist{nosep}
 \setlist[itemize]{leftmargin=1.1em, label={\color{muted}\textbullet}, topsep=1pt}
 \newlist{pubs}{enumerate}{1}
-\setlist[pubs]{label={\color{muted}\small[\arabic*]}, leftmargin=2.1em, itemsep=2.5pt, topsep=2pt}
+\setlist[pubs]{label={\color{muted}\small[\arabic*]}, leftmargin=2.1em, itemsep=1.5pt, topsep=1pt}
 
 % ---- helpers ---------------------------------------------------------------
 \newcommand{\me}{\textbf{Junbang Liang}}
@@ -49,7 +50,11 @@
   \textbf{#1}\hfill{\color{muted}#2}\par
   \if\relax\detokenize{#3}\relax\else{\itshape #3}\par\fi
 }
-\newcommand{\gap}{\vspace{5pt}}
+\newcommand{\gap}{\vspace{3pt}}
+% \advised{Role, Lab}{Advisor}{Dates}
+\newcommand{\advised}[3]{\textbf{#1}\textcolor{muted}{\enspace Advisor: #2}\hspace{1em plus 1fill}{\color{muted}#3}\par\vspace{2pt}}
+\newcommand{\honor}[2]{\mbox{}#1\hspace{0.6em plus 1fill}{\color{muted}#2}\par}
+\setlength{\columnsep}{2.5em}
 
 \begin{document}
 
@@ -127,13 +132,9 @@
 % ============================== Research ====================================
 \section{Research Experience}
 
-\entry{Research Assistant, GAMMA Lab (UNC Chapel Hill \& University of Maryland)}{Aug.\ 2016 -- Jul.\ 2021}{Advisor: Prof.\ Ming C.\ Lin}
-\gap
-
-\entry{Research Intern, Computer Graphics Lab, Tsinghua University}{Apr.\ 2014 -- Dec.\ 2016}{Advisor: Prof.\ Shi-Min Hu}
-\gap
-
-\entry{Summer Intern, Robotics Institute, Carnegie Mellon University}{Jul.\ 2015 -- Sep.\ 2015}{Advisor: Prof.\ Stelian Coros}
+\advised{Research Assistant, GAMMA Lab, UNC Chapel Hill \& UMD}{Prof.\ Ming C.\ Lin}{Aug.\ 2016 -- Jul.\ 2021}
+\advised{Research Intern, Computer Graphics Lab, Tsinghua University}{Prof.\ Shi-Min Hu}{Apr.\ 2014 -- Dec.\ 2016}
+\advised{Summer Intern, Robotics Institute, CMU}{Prof.\ Stelian Coros}{Jul.\ 2015 -- Sep.\ 2015}
 
 % ============================== Publications ================================
 \section{Publications}
@@ -223,22 +224,24 @@
 % ============================== Honors ======================================
 \section{Honors and Awards}
 
-\entry{Overall Champion, Student Cluster Competition (SC15)}{2015}{}
-\entry{Google Excellence Scholarship}{2015}{}
-\entry{ST Engineering China Scholarship}{2014, 2015}{}
-\entry{Rank 5, ACM SIGMOD Programming Contest}{2014}{}
-\entry{Rank 22 (Silver Medal), ACM/ICPC Asia Chengdu Regional}{2013}{}
-\entry{Tsinghua \& Tung OOCL Scholarship}{2013}{}
-\entry{Tsinghua Freshman Scholarship}{2012}{}
-\entry{Rank 7 (Gold Medal), National Olympiad in Informatics (NOI 2011)}{2011}{}
+{\small\raggedright\setlength{\multicolsep}{1pt}
+\begin{multicols}{2}
+\honor{Overall Champion, SC15 Student Cluster Competition}{2015}
+\honor{Google Excellence Scholarship}{2015}
+\honor{ST Engineering China Scholarship}{2014, 2015}
+\honor{5th Place, ACM SIGMOD Programming Contest}{2014}
+\honor{Silver Medal (22nd), ACM/ICPC Asia Chengdu Regional}{2013}
+\honor{Tsinghua \& Tung OOCL Scholarship}{2013}
+\honor{Tsinghua Freshman Scholarship}{2012}
+\honor{Gold Medal (7th), National Olympiad in Informatics}{2011}
+\end{multicols}}
 
 % ============================== Competitions ================================
 \section{Competition Experience}
 
 \entry{Student Cluster Competition (SC15)}{Nov.\ 2015}{}
 \begin{itemize}
-  \item Optimized the Repast HPC application by buffering at the bottleneck function, achieving a 10\% speedup; visualized the output of the zombie-invasion model with self-written Python and CoffeeScript.
-  \item Optimized the HPCG benchmark by tuning size parameters and modifying its implementation, reaching 207 GFLOPS with restricted memory use and cache misses.
+  \item Sped up the Repast HPC application by 10\% by buffering its bottleneck function, and visualized the zombie-invasion model output with Python and CoffeeScript; tuned the HPCG benchmark to 207 GFLOPS under restricted memory use and cache misses.
 \end{itemize}
 \gap
 
@@ -249,9 +252,6 @@
 
 % ============================== Skills ======================================
 \section{Skills}
-\begin{itemize}
-  \item Programming: C/C++, Python, Java, JavaScript, Ruby, Pascal
-  \item Algorithms and data structures: Topcoder rating 1649, Codeforces rating 2020
-\end{itemize}
+Programming: C/C++, Python, Java, JavaScript, Ruby, Pascal \enspace\textcolor{muted}{\textbullet}\enspace Algorithms: Topcoder 1649, Codeforces 2020
 
 \end{document}
